@@ -25,71 +25,13 @@
 
 I build software that is **reliable, secure and easy to maintain**: layered Java / Spring Boot backends, role-aware React interfaces, and APIs that behave the same way next month as they do today. Alongside that, I'm building real depth in **machine learning**, starting from the mathematics rather than from the libraries.
 
-I'm completing my engineering degree at **ISGA Casablanca** (Software Engineering, Data & AI track, 2027) and I'm looking for a **PFE / final-year internship in 2027**.
+I'm completing my engineering degree at **ISGA Casablanca** (Software Engineering, Data & AI track, 2027).
 
 | | |
 |---|---|
 | **Building** | Full-stack Java / Spring Boot + React applications with real business rules, authentication and tests |
 | **Studying** | Linear algebra, probability, optimisation, and supervised learning from first principles |
 | **Looking for** | A 2027 PFE in software engineering or applied machine learning, in Casablanca or remote |
-
----
-
-## Featured projects
-
-### 1. BanqueApp: loan management platform
-
-**Java 21 · Spring Boot 4 · Spring Security · JWT · JPA/Hibernate · MySQL · React 19 · Vite**
-&nbsp;[Repository](https://github.com/mohcinelamtanez/BanqueApp-SpringBoot) · [Architecture & security docs](https://github.com/mohcinelamtanez/BanqueApp-SpringBoot/tree/main/docs)
-
-**The problem:** a lending institution runs on a strict workflow, from a client's application to the last repayment, and different people must be allowed to do different things at each step. BanqueApp models that lifecycle for three roles: Administrator, Bank Agent and Client.
-
-- **Security enforced on the server.** Stateless JWT authentication (HS512) with BCrypt, and role-based authorization declared in the Spring Security filter chain, not only hidden in the UI.
-- **Ownership-safe endpoints.** Every `/me` endpoint resolves the caller from the token, so a client can never reach another client's data by changing an id.
-- **Layered backend.** Controllers → services (interface + implementation) → Spring Data JPA repositories, with DTO/mapper separation and one global exception handler returning a single error shape.
-- **Business rules in the service layer.** Eligibility checks before an application, row-locked re-validation on approval, automatic monthly repayment schedules, and a controlled loan-status lifecycle.
-- **ML integration.** The backend delegates credit-risk scoring to a small Flask service that serves a pre-trained scikit-learn MLP classifier. A contract test pins the data shape between frontend, backend and model.
-- **Tested and documented.** JUnit 5 / Mockito unit tests on the service layer, OpenAPI (Swagger UI) and a Postman collection.
-
-```mermaid
-flowchart LR
-    UI["React SPA<br/>role-based routes"] -->|JWT Bearer| SEC["Spring Security<br/>JWT filter"]
-    SEC --> CTRL[Controllers] --> SVC[Services] --> REPO["JPA repositories"] --> DB[("MySQL")]
-    SVC -->|"POST /predict"| ML["Flask risk model<br/>scikit-learn MLP"]
-```
-
-<br>
-
-### 2. ParkVision: parking occupancy from an aerial image
-
-**Python · OpenCV · Ultralytics YOLO11 · NumPy · Matplotlib · Jupyter**
-&nbsp;[Repository](https://github.com/mohcinelamtanez/ParkVision)
-
-**The problem:** given one aerial photo of a car park, how many cars are parked, and which bays are free? I built it as a computer-vision mini-project to see how far classical image processing and a pre-trained detector get you when combined.
-
-- **Detection and counting.** A pre-trained YOLO11 segmentation model (COCO, no extra training) finds every car at high resolution, and only cars inside the car-park area are counted.
-- **Classical vision where it fits.** HSV colour segmentation plus morphological cleaning selects red, white and black cars, decided per car using the YOLO contours rather than per pixel.
-- **Car park vs. outside.** The scene is split into parking surface and surroundings (grass and kerb) before counting.
-- **Free bays.** Angled bays are straightened with an affine transform using Hough-detected marking lines; a bay is occupied if a detected car's centre falls inside it, and every free bay gets a green marker.
-- **Honest about limits.** The notebook documents its own weaknesses: sun glare, hand-tuned thresholds for this image, and manually delimited bays.
-
-<p align="center">
-  <img src="assets/parkvision-aerial-input.jpg" alt="Aerial photo of a car park with angled bays: the input image analysed by the ParkVision notebook" width="85%"><br>
-  <sub>Input image analysed by the notebook (the annotated result is produced when it runs).</sub>
-</p>
-
-<br>
-
-### 3. Team Task Tracker: weekly assignments and daily follow-through
-
-**Java 21 · Spring Boot 4 · Spring Security (JWT) · JPA · MySQL · React 19 · Vite**
-&nbsp;[Repository](https://github.com/mohcinelamtanez/TeamTrackingApp)
-
-**The problem:** keeping a team's weekly responsibilities and daily completion visible, with clear rules about who can see and change what. An independent personal project inspired by operational team workflows, not an employer system.
-
-- **Two roles with strict separation.** *Support* assigns work, manages users and reads daily / weekly / help reports. *Agents* see and complete only their own assignments, and only for today.
-- **Rules that protect the data.** The same agent can't get the same task twice in a week, an assignment with completed days can't be deleted (so history is kept), and extra-help records stay separate from official assignments.
-- **Tested API.** Spring Boot tests on an in-memory H2 database cover rejected credentials, role separation and the assignment rules.
 
 ---
 
