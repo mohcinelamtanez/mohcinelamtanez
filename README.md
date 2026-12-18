@@ -4,14 +4,15 @@
   - Everything in "Featured projects" was checked against the repositories' code in Dec 2026.
     When a project changes, re-check the bullet points before editing them.
   - Learning roadmap: move an item from "Studying now" to a project link only when a repository exists.
-  - Header banner: assets/header.svg (plain SVG, edit the <text> elements to change wording).
+  - Header banner: assets/header.png, rendered from assets/header-src/header.html
+    (edit the HTML, then re-export with the command at the top of that file).
   - Contact: LinkedIn / email / portfolio lines are commented out in the Contact section.
     Uncomment and fill in only real, public values.
 -->
 
 <div align="center">
 
-<img src="assets/header.svg" alt="Mohcine Lamtanez — Product-minded Software Engineer. Java, Spring Boot, React; learning the mathematics behind machine learning." width="100%">
+<img src="assets/header.png" alt="Mohcine Lamtanez — Product-minded Software Engineer. Java · Spring Boot · React. Exploring Machine Learning & Generative AI." width="100%">
 
 <br>
 
@@ -97,13 +98,6 @@ What's already behind this: a computer-vision pipeline built with OpenCV and YOL
 
 ---
 
-## Experience
-
-**TELUS International Morocco**, B2B Technical & Operational Support
-
-- Diagnosed and resolved technical issues for business clients, communicating clearly with both technical and non-technical people.
-- Tracked KPIs and produced operational reports, which means I'm comfortable working with operational data and turning it into decisions.
-- Took part in process-improvement work and learned how real business workflows break, which shapes how I design tools like Team Task Tracker.
 
 *Personal projects on this profile are independent work; none is an employer system.*
 
@@ -115,7 +109,7 @@ What's already behind this: a computer-vision pipeline built with OpenCV and YOL
 
 ## Contact
 
-I'm open to **2027 PFE / final-year internships** in software engineering (Java / Spring Boot), machine learning and AI engineering, and applied AI research collaboration: based in Casablanca, open to remote. I'm happy to talk about Spring Boot architecture, ML fundamentals, or a project you're building.
+I'm open to professional opportunities in Software Engineering, particularly Java and Spring Boot development, as well as roles involving Machine Learning and Generative AI. Based in Casablanca, Morocco, and open to remote opportunities. Always happy to connect, exchange ideas, and discuss software architecture, ML fundamentals, or interesting projects.
 
 <a href="https://github.com/mohcinelamtanez"><img alt="GitHub: mohcinelamtanez" src="https://img.shields.io/badge/GitHub-mohcinelamtanez-181717?style=flat-square&logo=github&logoColor=white"></a>
 <!--

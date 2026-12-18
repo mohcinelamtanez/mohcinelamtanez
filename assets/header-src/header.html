@@ -1,0 +1,87 @@
+<!doctype html>
+<!--
+  Source for assets/header.png (README banner).
+  Re-export after editing (2x, 2560x800):
+    msedge --headless=new --hide-scrollbars --force-device-scale-factor=2 --window-size=1280,400 \
+      --default-background-color=00000000 --virtual-time-budget=8000 --screenshot=assets/header.png assets/header-src/header.html
+-->
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Header</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;500&display=block">
+<style>
+  :root {
+    --bg: #0b1220;
+    --panel: #0f1829;
+    --ink: #e8edf4;
+    --ink-2: #b4c0d0;
+    --ink-3: #7d8aa0;
+    --line: #22304a;
+    --accent: #38bdd8;
+  }
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+  html, body { width: 1280px; height: 400px; background: transparent; overflow: hidden; }
+  body { font-family: "Inter", "Segoe UI", Arial, sans-serif; -webkit-font-smoothing: antialiased; }
+
+  .banner {
+    position: relative; width: 1280px; height: 400px;
+    background: radial-gradient(900px 500px at 92% 50%, #12203a 0%, var(--bg) 70%);
+    border-radius: 16px; overflow: hidden;
+  }
+  .banner::before { /* hairline frame */
+    content: ""; position: absolute; inset: 0; border: 1px solid #1a2740; border-radius: 16px; pointer-events: none;
+  }
+
+  /* Left column: identity */
+  .id { position: absolute; left: 88px; top: 64px; }
+  .rule { width: 40px; height: 3px; background: var(--accent); border-radius: 2px; margin-bottom: 30px; }
+  h1 { font-size: 72px; font-weight: 600; letter-spacing: -2px; line-height: 1; color: var(--ink); }
+  .title { margin-top: 18px; font-size: 32px; font-weight: 400; letter-spacing: -0.3px; color: var(--ink-2); }
+  .meta { margin-top: 38px; display: flex; flex-direction: column; gap: 14px; }
+  .stack { font-family: "JetBrains Mono", Consolas, monospace; font-size: 24px; font-weight: 500; color: var(--ink); letter-spacing: -0.2px; }
+  .stack .sep { color: var(--accent); padding: 0 6px; }
+  .learn { font-size: 22px; color: var(--ink-3); display: flex; align-items: center; gap: 12px; }
+  .learn .dot { width: 8px; height: 8px; border-radius: 50%; border: 1.5px solid var(--accent); }
+
+  /* Right column: a quiet layered-architecture diagram */
+  .arch { position: absolute; right: 96px; top: 76px; width: 330px; }
+  .layer {
+    position: relative; height: 50px; margin-bottom: 18px;
+    border: 1px solid var(--line); border-radius: 8px; background: rgba(15, 24, 41, 0.6);
+    display: flex; align-items: center; justify-content: space-between; padding: 0 18px;
+    font-family: "JetBrains Mono", Consolas, monospace; font-size: 17px; color: #5f6e86;
+  }
+  .layer:last-child { margin-bottom: 0; }
+  .layer::after { /* connector to the layer below */
+    content: ""; position: absolute; left: 50%; bottom: -19px; width: 1px; height: 18px; background: var(--line);
+  }
+  .layer:last-child::after { display: none; }
+  .layer .tag { color: #3f4d64; }
+  .layer.hl { border-color: rgba(56, 189, 216, 0.55); color: #9fdcea; }
+  .layer.hl .tag { color: #4f8fa0; }
+  .layer.hl::after { background: rgba(56, 189, 216, 0.45); }
+</style>
+</head>
+<body>
+  <div class="banner">
+    <div class="id">
+      <div class="rule"></div>
+      <h1>Mohcine Lamtanez</h1>
+      <p class="title">Product-minded Software Engineer</p>
+      <div class="meta">
+        <p class="stack">Java<span class="sep">·</span>Spring Boot<span class="sep">·</span>React</p>
+        <p class="learn"><span class="dot"></span>Exploring Machine Learning &amp; Generative AI</p>
+      </div>
+    </div>
+
+    <div class="arch" aria-hidden="true">
+      <div class="layer"><span>ui</span><span class="tag">react</span></div>
+      <div class="layer hl"><span>api</span><span class="tag">rest</span></div>
+      <div class="layer"><span>domain</span><span class="tag">spring</span></div>
+      <div class="layer"><span>data</span><span class="tag">jpa</span></div>
+    </div>
+  </div>
+</body>
+</html>
