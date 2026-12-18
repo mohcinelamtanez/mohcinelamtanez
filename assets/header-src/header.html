@@ -15,11 +15,12 @@
   :root {
     --bg: #0b1220;
     --panel: #0f1829;
-    --ink: #e8edf4;
+    --ink: #e6edf3;
     --ink-2: #b4c0d0;
     --ink-3: #7d8aa0;
-    --line: #22304a;
+    --line: #1f2a3d;
     --accent: #38bdd8;
+    --accent-2: #d9a95b; /* "learning / in progress" marker */
   }
   * { margin: 0; padding: 0; box-sizing: border-box; }
   html, body { width: 1280px; height: 400px; background: transparent; overflow: hidden; }
@@ -31,7 +32,7 @@
     border-radius: 16px; overflow: hidden;
   }
   .banner::before { /* hairline frame */
-    content: ""; position: absolute; inset: 0; border: 1px solid #1a2740; border-radius: 16px; pointer-events: none;
+    content: ""; position: absolute; inset: 0; border: 1px solid var(--line); border-radius: 16px; pointer-events: none;
   }
 
   /* Left column: identity */
@@ -43,7 +44,7 @@
   .stack { font-family: "JetBrains Mono", Consolas, monospace; font-size: 24px; font-weight: 500; color: var(--ink); letter-spacing: -0.2px; }
   .stack .sep { color: var(--accent); padding: 0 6px; }
   .learn { font-size: 22px; color: var(--ink-3); display: flex; align-items: center; gap: 12px; }
-  .learn .dot { width: 8px; height: 8px; border-radius: 50%; border: 1.5px solid var(--accent); }
+  .learn .dot { width: 8px; height: 8px; border-radius: 50%; border: 1.5px solid var(--accent-2); }
 
   /* Right column: a quiet layered-architecture diagram */
   .arch { position: absolute; right: 96px; top: 76px; width: 330px; }
